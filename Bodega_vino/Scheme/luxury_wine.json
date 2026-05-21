@@ -1,0 +1,43 @@
+{
+    "type": "object",
+    "properties": {
+      "is_wine_related": {
+        "type": "boolean",
+        "description": "True si el usuario pide recomendaciones o información sobre vinos. False si pide otros productos como cerveza, licores diferentes, comida o temas no relacionados."
+      },
+      "error_message": {
+        "type": "string",
+        "description": "Si is_wine_related es False, explica aquí por qué no puedes ayudar (ej. 'Solo soy sommelier de vinos'). Si es True, deja este campo vacío."
+      },
+      "wine_name": {
+        "type": "string",
+        "description": "El nombre comercial del vino. Si no es un vino, pon 'N/A'."
+      },
+      "varietal": {
+        "type": "string",
+        "description": "Tipo de uva (ej. Malbec, Merlot). Si no es un vino, pon 'N/A'."
+      },
+      "year": {
+        "type": "integer",
+        "description": "Año de cosecha"
+      },
+      "pairing_suggestion": {
+        "type": "string",
+        "description": "Con qué comida queda mejor"
+      },
+      "price_usd": {
+        "type": "number",
+        "description": "Precio estimado en dólares. Si no es un vino, pon 0."
+      },
+      "stock_available": {
+        "type": "boolean",
+        "description": "Si hay disponibilidad inmediata"
+      }
+    },
+    "required": [
+      "is_wine_related",
+      "wine_name",
+      "varietal",
+      "price_usd"
+    ]
+  }

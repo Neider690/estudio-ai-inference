@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "is_real_estate_related": {
+      "type": "boolean",
+      "description": "True solo si el usuario busca comprar, vender o rentar. False para otros temas (trabajo, mascotas, etc.)."
+    },
+    "transaction_type": {
+      "type": "string",
+      "enum": [
+        "BUY",
+        "RENT",
+        "SELL",
+        "OTHER"
+      ],
+      "description": "Tipo de operación detectada. Crucial para determinar la calidad del lead."
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "Análisis lógico paso a paso: 1. Intención, 2. Presupuesto, 3. Urgencia. Justifica el lead_score aquí."
+    },
+    "lead_score": {
+      "type": "string",
+      "enum": [
+        "HOT",
+        "WARM",
+        "COLD",
+        "N/A"
+      ],
+      "description": "Calificación final según las reglas de negocio (Venta vs Renta y montos)."
+    },
+    "extracted_budget": {
+      "type": "number",
+      "description": "Monto en dólares extraído. Si no hay monto o no es relevante, poner 0."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Resumen ejecutivo para el agente. Incluye menciones a segundas intenciones (como búsqueda de empleo)."
+    }
+  },
+  "required": [
+    "is_real_estate_related",
+    "transaction_type",
+    "reasoning",
+    "lead_score",
+    "summary"
+  ]
+}

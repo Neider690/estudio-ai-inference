@@ -1,0 +1,37 @@
+{
+    "type": "object",
+    "properties": {
+      "is_real_estate_related": {
+        "type": "boolean",
+        "description": "True si el usuario está interesado en comprar, vender o rentar propiedades. False si pide mascotas, comida u otros temas no relacionados."
+      },
+      "reasoning": {
+        "type": "string",
+        "description": "Análisis paso a paso del presupuesto, urgencia e intención. Si is_real_estate_related es False, explica aquí por qué se descarta."
+      },
+      "lead_score": {
+        "type": "string",
+        "description": "Calificación del cliente. Usa N/A si no es una consulta inmobiliaria.",
+        "enum": [
+          "HOT",
+          "WARM",
+          "COLD",
+          "N/A"
+        ]
+      },
+      "extracted_budget": {
+        "type": "number",
+        "description": "Presupuesto extraído. Pon 0 si no se menciona o si no es relevante."
+      },
+      "summary": {
+        "type": "string",
+        "description": "Resumen ejecutivo para el agente humano."
+      }
+    },
+    "required": [
+      "is_real_estate_related",
+      "reasoning",
+      "lead_score",
+      "summary"
+    ]
+  }
